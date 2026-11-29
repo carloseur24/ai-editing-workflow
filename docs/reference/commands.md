@@ -280,6 +280,32 @@ audio is generated. A full run also writes `sfx_bus.wav`, `music_bed.wav` and
 `source.edit_plan_sha256` matches the plan being rendered. Re-run `fenix sfx`
 after any `fenix plan` or manual `edit_plan.json` change.
 
+## Export and handoff
+
+| Command | Cost | Purpose | Exit |
+|---|---|---|---|
+| `fenix export [--out ZIP] [--with-media] [--dry-run] [--json]` | 1–3 s | portable zip of source, intent, docs and tracked assets in `dist/`, ready for a fresh agent checkout | 0/1 |
+
+The default **agent** mode is the git working tree (tracked plus untracked,
+non-ignored files) minus media, `output/`, `.venv/`, `.cache/`, `.git/` and
+`config/pipeline.local.json`. It follows `.gitignore`, so a new ignore rule
+needs no second list. `--with-media` walks the tree instead and keeps footage,
+voiceovers, music beds and SFX samples — the hand-off mode for another machine
+that must render the same projects. Renders, environments and caches stay out
+in both modes.
+
+Every archive contains one top-level `fenix-<version>/` folder plus
+`EXPORT_MANIFEST.json` (file count, source commit, exclusion rules) and
+`EXPORT_README.md` (unpack → `doctor` → `test` → `job`). The zip is written to
+a `.part` file, integrity-checked with `zipfile.testzip()`, then moved into
+place, so a failed export never leaves a readable-looking broken archive.
+
+```bash
+./fenix export --dry-run                 # plan + size only
+./fenix export                           # dist/fenix-4.0.0-<stamp>.zip
+./fenix export --with-media --out /tmp/fenix-full.zip
+```
+
 ## Exit codes
 
 | Code | Meaning |
