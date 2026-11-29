@@ -40,6 +40,7 @@ LOCAL_CONFIG = CONFIG_DIR / "pipeline.local.json"
 
 INPUT_DIR = REPO_ROOT / "input"
 OUTPUT_DIR = REPO_ROOT / "output"
+DIST_DIR = REPO_ROOT / "dist"
 EVAL_DIR = REPO_ROOT / "eval"
 ASSETS_DIR = REPO_ROOT / "assets"
 DOCS_DIR = REPO_ROOT / "docs"
