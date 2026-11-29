@@ -1,6 +1,6 @@
 # Artifacts and output locations
 
-There are seven storage classes. Know which one you are writing before you touch
+There are eight storage classes. Know which one you are writing before you touch
 anything.
 
 | Class | Path | Rule |
@@ -13,6 +13,7 @@ anything.
 | Local media | `assets/music/*.wav`, `assets/sfx/*.wav`, `assets/sfx/fenix_sfx/`, `.cache/models/` | licensed/generated, gitignored; provision locally |
 | Cache | `.cache/` | disposable; never required, never committed |
 | Label work | `<scanned-folder>/.fenix-label/` | disposable footage intake; never commit |
+| Export | `dist/*.zip` | portable snapshot written by `fenix export`; gitignored |
 
 The full asset inventory and missing-file behavior live in
 [`assets/README.md`](../../assets/README.md).
