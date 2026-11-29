@@ -40,6 +40,7 @@ OPS_COMMANDS = {
     "bundle": None,          # shared delivery planner, no fenix command
     "deliver": "deliver",
     "doctor": "doctor",
+    "export": "export",
     "finish": "finish",
     "job": "job",
     "label": "label",
