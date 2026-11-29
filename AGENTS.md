@@ -151,6 +151,7 @@ Never assume vertical, 28 s or Fenixsoft copy. The storyboard records the format
 | `./fenix make <project>` | full chain | stale edit stages → render/remix → QA → finish |
 | `./fenix batch [--only <project>]` | long | several edit projects |
 | `./fenix label scan/apply <folder>` | seconds | footage intake: sheets, grids, duplicates, safe rename |
+| `./fenix export [--with-media]` | 1–3 s | portable source/intent zip in `dist/` for a fresh agent checkout |
 | `./fenix test` | 1 s | unit tests |
 
 Full flags: `docs/reference/commands.md`.

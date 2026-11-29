@@ -38,13 +38,14 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "batch": ("fenixsoft.ops.batch_run", "align -> render -> qa for several SKUs"),
     "runs": ("fenixsoft.domain.runs", "list the runs of a SKU"),
     "label": ("fenixsoft.ops.label", "scan a footage folder -> grids + safe rename"),
+    "export": ("fenixsoft.ops.export", "portable source/intent zip for a fresh agent"),
     "test": ("__tests__", "run the fast unit tests"),
 }
 
 ORDER = ["storyboard", "doctor", "job", "lint", "beats", "frames", "align",
          "plan", "validate", "sfx", "render", "motion", "track", "comp",
          "fx", "grade", "scopes", "longform", "tts", "qa", "eval", "deliver",
-         "finish", "make", "batch", "runs", "label", "test"]
+         "finish", "make", "batch", "runs", "label", "export", "test"]
 
 
 def usage() -> str:
@@ -65,6 +66,7 @@ Outputs:
   output/<sku>/<stamp>/        one immutable directory per edit render
   output/<sku>/{{motion,track,comp,fx,grade,scopes,longform}}/
                                 post-production outputs + manifests
+  dist/*.zip                   portable snapshots written by 'fenix export'
 
 Run 'fenix doctor' to print the resolved paths and check the environment.
 """
